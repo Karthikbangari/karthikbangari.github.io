@@ -37,8 +37,8 @@ const bowls=[
 ['Garlic','Kale','ceefac','326132','Curly kale and grilled chicken with toasted breadcrumbs and a mellow garlic dressing.','Kale|Chicken|Breadcrumbs|Garlic|Olive oil',225,112,148,200],
 ['Berry','Banana','ffc3cc','a02749','Tart berries, banana and toasted granola on chilled yoghurt with a pinch of cardamom.','Berries|Banana|Granola|Yoghurt|Cardamom',320,147,104,128]]
 const $=s=>document.querySelector(s),heart='<svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 3 8-1 12 6 16-1 27 3 21 12Z"/></svg>',modal=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-let current=-1,faves=JSON.parse(localStorage.getItem('bowlfolk')||'[]')
-$('#burst').setAttribute('d',Array.from({length:240},(_,k)=>{let a=k*Math.PI/120,r=57+2.6*Math.cos(16*a);return (k?'L':'')+(60+r*Math.cos(a))+' '+(60+r*Math.sin(a))}).join(' ')+'Z')
+let width=innerWidth,current=-1,faves=JSON.parse(localStorage.getItem('bowlfolk')||'[]')
+$('#burst').setAttribute('d',Array.from({length:240},(_,k)=>{let a=k*Math.PI/120,r=57+2.6*Math.cos(16*a);return (k?'L':'M')+(60+r*Math.cos(a))+' '+(60+r*Math.sin(a))}).join(' ')+'Z')
 $('#saved').innerHTML=heart
 function pic(n){let [w,x,y,d]=bowls[n].slice(6),h=w*[1,.75,.667,.855,1.498,1,1.368,1.497,1.333,.667][n];return '<span class="pic" style="background-image:url('+n+'.jpg);background-size:'+100*w/d+'% auto;background-position:'+100*(x-d/2)/(w-d)+'% '+100*(y-d/2)/(h-d)+'%"></span>'}
 const num=n=>String(n+1).padStart(2,'0')
@@ -64,7 +64,7 @@ function details(){let [a,b,,,t,list]=bowls[current];show(a+' '+b,'<p>'+t+'</p><
 function go(n){modal.close();scrollTo(0,((n+10)%10)*innerHeight)}
 function sync(){let p=scrollY/innerHeight;render(Math.min(9,Math.round(p)));if(!reduced)$('#dish .pic').style.transform='rotate('+(p-current)*42+'deg)'}
 function size(){document.body.style.height=innerHeight*10+'px';go(Math.max(current,0));sync()}
-size();onresize=()=>{if(Math.abs(parseFloat(document.body.style.height)-innerHeight*10)>1200)size()};onscroll=sync
+size();onresize=()=>{if(width!==innerWidth){width=innerWidth;size()}};onscroll=sync
 onkeydown=e=>{if(modal.open)return;let d=['ArrowRight','ArrowDown','PageDown'].includes(e.key)?1:['ArrowLeft','ArrowUp','PageUp'].includes(e.key)?-1:0;if(d){e.preventDefault();go(current+d)}}
 bowls.forEach((_,i)=>new Image().src=i+'.jpg')
 </script></html>
