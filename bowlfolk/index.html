@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bowlfolk — Ten salads inspired by India</title>
+<style>
+@font-face{font-family:DM;src:url(dm.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#282117;font:16px DM,Arial;background:#ffd2af;transition:background .75s}button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.25s}button:hover{transform:translateY(-3px)}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}main{position:fixed;inset:0;padding:0 6%;display:grid;grid-template-rows:12% 1fr 15%;background:radial-gradient(ellipse at 30% 42%,#fff8e975,transparent 70%);overflow:hidden}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}header,footer{position:relative;z-index:2}header{border-bottom:1px solid #34291538}.logo{font:bold 32px DM;letter-spacing:-2px;gap:6px}.logo svg{width:42px;height:42px}nav{display:flex;gap:26px;font-size:15px}.circle{border:1px solid #28211780;width:48px;height:48px;border-radius:100%}.circle:hover{background:#ffffff55}
+section{display:flex;align-items:center;position:relative;perspective:1200px}article{width:50%;z-index:1}.small{font-size:12px;letter-spacing:2px;text-transform:uppercase;display:flex;gap:12px;align-items:center}.small:before{content:'';width:30px;height:1px;background:currentColor}
+h1{font:normal min(9vw,14vh)/.86 'Times New Roman',serif;letter-spacing:-.07em;margin:.22em 0}i{color:var(--ink);padding-right:.1em}p{font:400 clamp(16px,1.3vw,21px)/1.55 Arial;max-width:min(400px,87%);margin:0 0 1.65em;color:#392e24}.actions{display:flex;gap:12px;align-items:center}.primary{background:#282117;color:white;border-radius:40px;padding:17px 25px;gap:24px}.actions .circle{width:56px;height:56px}
+.stage{position:absolute;width:min(42vw,62vh);aspect-ratio:1;left:74%;transform:translateX(-50%);perspective:950px}.stage:before,.stage:after{content:'';position:absolute;inset:-6%;border:1px solid #37271030;border-radius:100%}.stage:after{inset:-11%;border-style:dashed;opacity:.68}
+#dish{position:absolute;inset:0;filter:drop-shadow(5px 12px 8px #50230040) drop-shadow(12px 32px 24px #50230044)}
+.pic{display:block;width:100%;aspect-ratio:1;border-radius:50%;background-repeat:no-repeat;box-shadow:inset 0 -3px 4px #23160644}
+#badge{position:absolute;top:3%;right:-4%;width:23%;height:23%;z-index:2;transform:rotate(14deg);stroke:none;fill:#282117;overflow:visible}
+footer{gap:16px}.scroll{font-size:13px;gap:10px}.scroll svg{height:30px}.pager{display:flex;gap:20px;align-items:center}.track{display:flex;gap:14px;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}.track button{width:min(5vw,7.5vh);border:1.5px solid transparent;border-radius:50%;padding:4px}.track .selected{border-color:currentColor;scale:1.15}.track .pic{box-shadow:0 4px 5px #361f1838}.pager span{font-size:14px}.pager b{opacity:.45;font-weight:400}
+dialog{background:#fffaf0;color:inherit;border:0;border-radius:30px;width:min(490px,94%);padding:30px;max-height:85dvh}dialog::backdrop{background:#231a1466;backdrop-filter:blur(7px)}h2{font:40px/1 Georgia;letter-spacing:-2px;margin:12px 0 22px}.item{width:100%;justify-content:flex-start;border-top:1px solid #0002;padding:12px 0}.item .pic{width:54px;margin-right:8px}li{padding:7px}dialog p{font-size:16px}dialog small{opacity:.65}
+@media(max-aspect-ratio:1/1){
+main{grid-template-rows:9% 1fr 10%}section{flex-direction:column;justify-content:space-evenly}.stage{position:relative;width:min(68vw,36dvh);left:auto;transform:none;order:-1;margin:4vh 0 2vh}article{text-align:center;width:100%}.small,.actions{justify-content:center}.small:before{display:none}.small{font-size:10px}h1{font-size:min(12.5vw,7.5dvh);line-height:.96;margin:.18em 0}h1 br{display:none}p{font-size:15px;margin:12px auto 16px;max-width:350px}.primary{padding:12px 20px}.actions .circle,.circle{width:44px;height:44px}.logo{font-size:24px}.logo svg{width:32px}nav{gap:14px;font-size:13px}.scroll,.pager span{display:none}.pager{width:100%;justify-content:space-between}.track{gap:2px}.track button{width:min(12vw,6vh);padding:3px}#badge{width:26%;height:26%}}
+@media(max-height:600px) and (orientation:landscape){h1{font-size:11vh}p{font-size:13px;margin-bottom:8px}.primary{padding:8px 18px}.circle,.actions .circle{width:38px;height:38px}.logo{font-size:22px}}
+</style>
+<main>
+<header><button class="logo" onclick="go(0)"><svg viewBox="0 0 44 44" style="stroke-width:3"><path d="M3 22H41Q36 39 22 39T3 22Z" fill="currentColor"/><path d="M21 21Q19 5 5 8Q6 20 21 21M22 20Q22 4 38 3Q38 16 22 20Z"/></svg>Bowlfolk</button>
+<nav><button onclick="menu(false)"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All bowls</button><button onclick="menu(true)" aria-label="Saved bowls" id="saved"></button></nav></header>
+<section><article aria-live="polite"></article>
+<div class="stage"><div id="dish"></div>
+<svg id="badge" viewBox="0 0 120 120"><path id="burst" fill="#dafa73"/><defs><path id="arc" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1 -82 0"/></defs><text font-size="11" letter-spacing="2"><textPath href="#arc" textLength="256">FRESH PICKS • FRESH PICKS • </textPath></text><g stroke="currentColor" stroke-width="3.5" fill="none"><path d="M39 64Q59 88 81 64"/><path d="M49 46v9M71 46v9" stroke-width="6"/></g></svg></div></section>
+<footer><button class="scroll" onclick="go(current+1)"><svg viewBox="0 0 24 32"><rect x="3" y="2" width="18" height="28" rx="9"/><path d="M12 9v5"/></svg>Scroll to explore</button><div class="track"></div><div class="pager"><button class="circle" aria-label="Previous bowl" onclick="go(current-1)">←</button><span></span><button class="circle" aria-label="Next bowl" onclick="go(current+1)">→</button></div></footer>
+</main><dialog></dialog>
+<script>
+const bowls=[
+['Tandoori','Chicken','ffd0ab','b83b17','Smoky grilled chicken, sweet corn and crunchy purple cabbage with a mint yoghurt dressing.','Tandoori chicken|Sweet corn|Purple cabbage|Tomatoes|Edamame|Mint yoghurt',300,148,148,238],
+['Paneer','Tikka','fee591','a44412','Charred paneer and crisp lettuce tossed with red onion, tomatoes and a squeeze of lime.','Paneer tikka|Lettuce|Red onion|Tomatoes|Lime',320,158,124,170],
+['Avocado','Chana','d9edab','38652d','Creamy avocado, chickpeas and juicy tomatoes meet the bright tang of chaat masala.','Avocado|Chickpeas|Cherry tomatoes|Carrots|Chaat masala',320,172,103,202],
+['Chicken','Caesar','f8e9be','795218','Peppery chicken with crisp romaine, parmesan shavings and a garlicky Caesar dressing.','Grilled chicken|Romaine|Parmesan|Tomatoes|Caesar dressing',320,157,132,205],
+['Falafel','Chaat','f9c8d6','973552','Crisp falafel, roasted cauliflower and radishes finished with a drizzle of lemon tahini.','Falafel|Cauliflower|Radishes|Quinoa|Lemon tahini',200,102,160,194],
+['Desi','Greek','c9e8dd','186359','Cool cucumber, tomatoes and salty feta with a twist of roasted cumin and lemon.','Cucumber|Feta|Tomatoes|Radish|Roasted cumin|Lemon',300,153,151,210],
+['Masala','Tofu','ffbe89','973519','Golden spiced tofu over rice and greens with fresh sprouts and a ginger dressing.','Tofu|Rice|Sprouts|Spinach|Ginger dressing',219,110,140,196],
+['Rainbow','Quinoa','e3cef7','693681','A colourful mix of quinoa, edamame and shredded vegetables with sesame and lime.','Quinoa|Edamame|Carrot|Cabbage|Cucumber|Sesame|Lime',200,99,152,145],
+['Garlic','Kale','ceefac','326132','Curly kale and grilled chicken with toasted breadcrumbs and a mellow garlic dressing.','Kale|Chicken|Breadcrumbs|Garlic|Olive oil',225,112,148,200],
+['Berry','Banana','ffc3cc','a02749','Tart berries, banana and toasted granola on chilled yoghurt with a pinch of cardamom.','Berries|Banana|Granola|Yoghurt|Cardamom',320,147,104,128]]
+const $=s=>document.querySelector(s),heart='<svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 3 8-1 12 6 16-1 27 3 21 12Z"/></svg>',modal=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+let current=-1,faves=JSON.parse(localStorage.getItem('bowlfolk')||'[]')
+$('#burst').setAttribute('d',Array.from({length:240},(_,k)=>{let a=k*Math.PI/120,r=57+2.6*Math.cos(16*a);return (k?'L':'')+(60+r*Math.cos(a))+' '+(60+r*Math.sin(a))}).join(' ')+'Z')
+$('#saved').innerHTML=heart
+function pic(n){let [w,x,y,d]=bowls[n].slice(6),h=w*[1,.75,.667,.855,1.498,1,1.368,1.497,1.333,.667][n];return '<span class="pic" style="background-image:url('+n+'.jpg);background-size:'+100*w/d+'% auto;background-position:'+100*(x-d/2)/(w-d)+'% '+100*(y-d/2)/(h-d)+'%"></span>'}
+const num=n=>String(n+1).padStart(2,'0')
+function render(n){
+if(n===current)return
+let dir=n>current?1:-1;current=n
+let [a,b,c,k,t]=bowls[n]
+document.body.style.backgroundColor='#'+c;document.body.style.setProperty('--ink','#'+k)
+$('article').innerHTML='<div class="small">Bowl '+num(n)+' &nbsp; / &nbsp; '+([0,3,8].includes(n)?'Non-veg':'Vegetarian')+'</div><h1>'+a+' <br><i>'+b+'</i></h1><p>'+t+'</p><div class="actions"><button class="primary" onclick="details()">View ingredients <span>↗</span></button><button class="circle" id="like" aria-label="Save bowl" onclick="save()">'+heart+'</button></div>'
+likes()
+$('#dish').innerHTML=pic(n)
+if(!reduced){
+$('#dish').animate([{transform:'translateZ(-270px) rotate('+dir*65+'deg) rotateX(27deg)',opacity:.2},{transform:'none',opacity:1}],{duration:850,easing:'cubic-bezier(.16,.76,.21,1)'})
+$('article').animate([{opacity:0,transform:'translateY('+dir*32+'px)'},{opacity:1,transform:'none'}],{duration:530,easing:'ease-out'})}
+$('.pager span').innerHTML=num(n)+' <b> / 10</b>'
+$('.track').innerHTML=Array.from({length:5},(_,i)=>{let j=Math.max(0,Math.min(n-2,5))+i;return '<button class="'+(j===n?'selected':'')+'" aria-label="'+bowls[j].slice(0,2).join(' ')+'" onclick="go('+j+')">'+pic(j)+'</button>'}).join('')
+}
+function likes(){$('#like svg').style.fill=faves.includes(current)?'currentColor':'none';$('#like').setAttribute('aria-pressed',faves.includes(current));$('#saved svg').style.fill=faves.length?'currentColor':'none'}
+function save(){faves=faves.includes(current)?faves.filter(i=>i!==current):[...faves,current];localStorage.setItem('bowlfolk',JSON.stringify(faves));likes()}
+function show(title,body){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button class="circle" aria-label="Close" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
+function menu(s){show(s?'Saved bowls':'All bowls',bowls.map(([a,b],i)=>s&&!faves.includes(i)?'':'<button class="item" onclick="go('+i+')">'+pic(i)+a+' '+b+'</button>').join('')||'<p>Tap the heart beside a bowl to save it here.</p>')}
+function details(){let [a,b,,,t,list]=bowls[current];show(a+' '+b,'<p>'+t+'</p><ul><li>'+list.split('|').join('</li><li>')+'</li></ul><small>Serving suggestion. Photos from Unsplash may show different toppings.</small>')}
+function go(n){modal.close();scrollTo(0,((n+10)%10)*innerHeight)}
+function sync(){let p=scrollY/innerHeight;render(Math.min(9,Math.round(p)));if(!reduced)$('#dish .pic').style.transform='rotate('+(p-current)*42+'deg)'}
+function size(){document.body.style.height=innerHeight*10+'px';go(Math.max(current,0));sync()}
+size();onresize=()=>{if(Math.abs(parseFloat(document.body.style.height)-innerHeight*10)>1200)size()};onscroll=sync
+onkeydown=e=>{if(modal.open)return;let d=['ArrowRight','ArrowDown','PageDown'].includes(e.key)?1:['ArrowLeft','ArrowUp','PageUp'].includes(e.key)?-1:0;if(d){e.preventDefault();go(current+d)}}
+bowls.forEach((_,i)=>new Image().src=i+'.jpg')
+</script></html>
