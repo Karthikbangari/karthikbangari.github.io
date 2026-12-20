@@ -1,108 +1,75 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bowlfolk — Salads, drinks and snacks</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Healthy Bowls — Salads, drinks and snacks</title>
 <style>
 @font-face{font-family:DM;src:url(dm.ttf)}
-*{box-sizing:border-box}body{margin:0;color:#282117;font:16px DM,Arial;background:#ffd2af;transition:background .75s}button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.25s}button:hover{transform:translateY(-3px)}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}main{position:fixed;inset:0;padding:0 6%;display:grid;grid-template-rows:12% 1fr 15%;background:radial-gradient(ellipse at 30% 42%,#fff8e975,transparent 70%);overflow:hidden}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between}header,footer{position:relative;z-index:2}header{border-bottom:1px solid #34291538}.logo{font:bold 32px DM;letter-spacing:-2px;gap:6px}.logo svg{width:42px;height:42px}nav{display:flex;gap:26px;font-size:15px}.circle{border:1px solid #28211780;width:48px;height:48px;border-radius:100%}.circle:hover{background:#ffffff55}
-section{display:flex;align-items:center;position:relative;perspective:1200px}article{width:50%;z-index:1}.small{font-size:12px;letter-spacing:2px;text-transform:uppercase;display:flex;gap:12px;align-items:center}.small:before{content:'';width:30px;height:1px;background:currentColor}
-h1{font:normal min(9vw,14vh)/.86 'Times New Roman',serif;letter-spacing:-.07em;margin:.22em 0}i{color:var(--ink);padding-right:.1em}p{font:400 clamp(16px,1.3vw,21px)/1.55 Arial;max-width:min(400px,87%);margin:0 0 1.65em;color:#392e24}.actions{display:flex;gap:12px;align-items:center}.primary{background:#282117;color:white;border-radius:40px;padding:17px 25px;gap:24px}.actions .circle{width:56px;height:56px}
-.stage{position:absolute;width:min(42vw,62vh);aspect-ratio:1;left:74%;transform:translateX(-50%);perspective:950px}.stage:before,.stage:after{content:'';position:absolute;inset:-6%;border:1px solid #37271030;border-radius:100%}.stage:after{inset:-11%;border-style:dashed;opacity:.68}
-#dish{position:absolute;inset:0;filter:drop-shadow(5px 12px 8px #50230040) drop-shadow(12px 32px 24px #50230044)}
-.pic{display:block;width:100%;aspect-ratio:1;border-radius:50%;background-repeat:no-repeat;box-shadow:inset 0 -3px 4px #23160644}
-#badge{position:absolute;top:3%;right:-4%;width:23%;height:23%;z-index:2;transform:rotate(14deg);stroke:none;fill:#282117;overflow:visible}
-footer{gap:16px}.scroll{font-size:13px;gap:10px}.scroll svg{height:30px}.pager{display:flex;gap:20px;align-items:center}.track{display:flex;gap:14px;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}.track button{width:min(5vw,7.5vh);border:1.5px solid transparent;border-radius:50%;padding:4px}.track .selected{border-color:currentColor;scale:1.15}.track .pic{box-shadow:0 4px 5px #361f1838}.pager span{font-size:14px}.pager b{opacity:.45;font-weight:400}
-dialog{background:#fffaf0;color:inherit;border:0;border-radius:30px;width:min(490px,94%);padding:30px;max-height:85dvh}dialog::backdrop{background:#231a1466;backdrop-filter:blur(7px)}h2{font:40px/1 Georgia;letter-spacing:-2px;margin:12px 0 22px}.item{width:100%;justify-content:flex-start;border-top:1px solid #0002;padding:12px 0}.item .pic{width:54px;margin-right:8px}li{padding:7px}dialog p{font-size:16px}dialog small{opacity:.65}
-@media(max-aspect-ratio:1/1){
-main{grid-template-rows:9% 1fr 10%}section{flex-direction:column;justify-content:space-evenly}.stage{position:relative;width:min(68vw,36dvh);left:auto;transform:none;order:-1;margin:4vh 0 2vh}article{text-align:center;width:100%}.small,.actions{justify-content:center}.small:before{display:none}.small{font-size:10px}h1{font-size:min(12.5vw,7.5dvh);line-height:.96;margin:.18em 0}h1 br{display:none}p{font-size:15px;margin:12px auto 16px;max-width:350px}.primary{padding:12px 20px}.actions .circle,.circle{width:44px;height:44px}.logo{font-size:24px}.logo svg{width:32px}nav{gap:14px;font-size:13px}.scroll,.pager span{display:none}.pager{width:100%;justify-content:space-between}.track{gap:2px}.track button{width:min(12vw,6vh);padding:3px}#badge{width:26%;height:26%}}
-@media(max-height:600px) and (orientation:landscape){h1{font-size:11vh}p{font-size:13px;margin-bottom:8px}.primary{padding:8px 18px}.circle,.actions .circle{width:38px;height:38px}.logo{font-size:22px}}
-html{scroll-snap-type:y mandatory}main{display:block;position:static;padding:0;overflow:visible}
-header,footer{position:fixed;left:6%;right:6%;height:11svh;top:0}footer{top:auto;bottom:0;height:14svh}
-section{height:100dvh;padding:11svh 6% 14svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:radial-gradient(ellipse at 32% 40%,#fff8e976,transparent 73%),var(--bg)}
-.stage{width:min(45vw,74vh);aspect-ratio:1.35;left:72%;pointer-events:none}
-.stage:before,.stage:after{display:none}
-.vessel{position:absolute;inset:5% 0;transform:rotate(var(--tilt));filter:drop-shadow(3px 24px 16px #5a35183b)}
-.vessel:before{content:'';position:absolute;inset:84% 19% -4%;background:#51260650;filter:blur(16px);border-radius:100%}
-.ceramic{position:absolute;inset:0;width:100%;height:100%;clip-path:url(#outer)}
-.lip{clip-path:url(#rim)}
-.part{position:absolute;aspect-ratio:1;background:url(food.png);background-size:400% 400%;filter:drop-shadow(0 6px 5px #34160155);opacity:0}
-h1{text-shadow:0 1px #fff9,0 3px #50251022,0 10px 18px #3a130d14}
-.replay{position:absolute;top:110%;left:50%;transform:translateX(-50%);pointer-events:auto;font-size:14px;white-space:nowrap;border-bottom:1px solid;padding-bottom:3px}
-.replay:hover{transform:translate(-50%,-3px)}
-@media(min-aspect-ratio:101/100){section:nth-child(even){justify-content:flex-end}section:nth-child(even) article{width:44%}section:nth-child(even) .stage{left:28%}}
-@media(max-aspect-ratio:1/1){.stage{left:auto;width:min(80vw,41svh);margin:3vh 0 5vh}header,footer{height:9svh}section{padding:9svh 6%}.replay{top:106%;font-size:12px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.part{opacity:1}}
-
-html{scroll-snap-type:none}
-.chapter{height:225svh}
-section{position:sticky;top:0;height:100dvh;background:radial-gradient(ellipse at 42% 26%,#fff8eacf,transparent 76%),var(--bg)}
-.vessel{container-type:inline-size;filter:drop-shadow(1px 21px 19px #31180642)}
-.vessel:before{inset:84% 17% -3%;background:#28150b88}
-.ceramic{background:linear-gradient(115deg,#ffffff42,transparent 44%,#0004),url(base.png) center/100% 100%,var(--glaze);background-blend-mode:normal,multiply,normal}
-.lip{background:linear-gradient(105deg,#140a0044,#fffded40 28%,transparent 60%,#170e0359),url(base.png) center/100% 100%,var(--glaze);background-blend-mode:normal,multiply,normal}
-.part{filter:drop-shadow(0 5px 4px #270f0159);transform-origin:center}
-.part.herb{background-image:url(garnish.png);background-size:300%}
-.part.bed{background:url(greens.png) center/100% 100%;aspect-ratio:1.75}
-.replay{top:109%;text-decoration:none;border:0;gap:12px;font-size:13px}
-.meter{width:90px;height:2px;background:#28211730}
-.meter span{display:block;height:100%;background:var(--ink);transform-origin:left}
-h1{text-shadow:0 2px 0 #ffffff60,0 6px 12px #50230012}
-@media(min-aspect-ratio:101/100){.chapter:nth-child(even) section{justify-content:flex-end}.chapter:nth-child(even) article{width:44%}.chapter:nth-child(even) .stage{left:28%}.stage{width:min(46vw,68vh);margin-top:5vh}}
-@media(max-aspect-ratio:1/1){.stage{width:min(82vw,39svh);margin:7svh 0 5svh}.replay{top:105%}}
-@media(prefers-reduced-motion:reduce){.chapter{height:100dvh}.replay{display:none}}
-header{left:0;right:0;padding:0 5%;height:78px;background:#fcf9efed;backdrop-filter:blur(20px);color:#183d2d;z-index:6}
-nav{align-items:center;gap:32px}nav button:hover{text-decoration:underline}
-#intro{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:105px 7% 86px;background:radial-gradient(ellipse at 79% 40%,#416745,#143d2d 54%,#0b3125);color:#fff9e8}
-#intro h1{font-size:min(11.5vw,17vh);line-height:.86;margin:26px 0;letter-spacing:-.075em;text-shadow:none}
-#intro i{color:#e4fa89}
-#intro p{color:#eeeddd;max-width:380px;margin:0 0 30px}
-#intro .primary{background:#e4fa89;color:#18392b}
-#intro .small{color:#e4fa89}
-.heroDish{position:absolute;left:54%;width:min(42vw,70vh);aspect-ratio:1;transform:rotate(12deg);filter:drop-shadow(0 26px 20px #021d16a6)}
-.heroDish .pic{box-shadow:0 0 0 6px #d4cbad,0 0 0 10px #978f72}
-.seal{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;background:#ffaf74;color:#18392b;display:grid;place-content:center;text-align:center;left:-4%;bottom:1%;font-size:clamp(10px,1vw,17px);transform:rotate(-25deg);box-shadow:0 4px 12px #17281933}
-.seal b{font:italic 3.1em/.98 Georgia}
-.strip{position:absolute;bottom:0;left:5%;right:5%;display:flex;justify-content:space-between;border-top:1px solid #fff4;padding:20px 0;font-size:14px}
-.strip button{color:inherit}.strip span{color:#e4fa89}
-#extras{background:#f9f6eb;color:#183d2d;padding:90px 6% 60px}
-#extras h2{font-size:clamp(48px,6vw,96px);letter-spacing:-.065em;margin:26px 0 34px}
-#extras h3{font-size:25px;margin:0 0 14px}
-#extras>div{scroll-margin-top:100px;margin-bottom:52px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px}
-.cards button{display:block;text-align:left;font-size:20px}
-.cards img{width:100%;height:clamp(190px,19vw,340px);object-fit:cover;border-radius:18px;display:block;margin-bottom:12px}
-.cards small{display:block;font:15px/1.5 Arial;color:#4f6255;margin-top:5px}
-.tabs{display:flex;gap:10px;overflow:auto;padding:5px 0 12px;position:sticky;top:-30px;background:#fffaf0;z-index:1}
-.tabs button{padding:9px 14px;border:1px solid #173f3033;border-radius:24px;font-size:14px}
-.tabs .chosen{background:#183d2d;color:white}
-.item img{width:54px;height:54px;object-fit:cover;border-radius:12px;margin-right:8px}
-dialog{overscroll-behavior:contain}
+*{box-sizing:border-box}body{margin:0;background:#f8f5eb;color:#172e20;font:16px DM,Arial}button{background:none;font:inherit;color:inherit;cursor:pointer;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:opacity .25s,background .25s}button:hover{opacity:.78}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
+header,nav,.row,.foot,.steps,.actions{display:flex;align-items:center;justify-content:space-between}
+header{height:86px;padding:0 5%;position:fixed;inset:0 0 auto;color:#fffbef;z-index:5;transition:.3s;background:linear-gradient(#0b140e55,transparent)}
+header.down{background:#f8f5ebf5;backdrop-filter:blur(16px);color:#172e20;height:66px;box-shadow:0 1px #232b2018}
+.logo{font:500 27px Georgia;letter-spacing:-1.3px}.logo svg{width:35px;height:35px}
+nav{gap:34px;font-size:14px}.actions{gap:24px}.outline,.primary,.circle{border:1px solid #fff9;border-radius:80px;padding:13px 22px;font-size:14px}.down .outline,.circle{border-color:#182a2044}.circle{width:48px;height:48px;padding:0;font-size:20px}
+#intro,.scene{position:relative;isolation:isolate;overflow:hidden;height:max(100svh,640px);background:#101f17;color:#fffbee}
+video{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;z-index:-3}
+#intro video{left:18%;transition:opacity 1s;object-position:49% 62%}
+#intro:before,.scene:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#101f17 18%,#101f17de 26%,#101f1790 41%,transparent 65%),linear-gradient(0deg,#060d09ad,transparent 25%,transparent 75%,#07150e55);z-index:-1}
+#intro{display:flex;align-items:center;padding:80px 7%}
+.label{font-size:11px;letter-spacing:2.7px;text-transform:uppercase;display:flex;gap:14px;align-items:center}.label:before{content:'';width:32px;height:1px;background:currentColor}
+#intro .label{color:#e6eda7}
+h1,h2,h3{font:normal min(10vw,16vh)/.86 Georgia,'Times New Roman',serif;letter-spacing:-.067em;margin:.2em 0}
+i{font-weight:normal;color:#e2ee97}
+p{font:400 18px/1.55 Arial;max-width:380px;margin:0 0 28px}
+#intro p{color:#f5f4e3;max-width:340px}
+.primary{padding:18px 26px;background:#193c27;color:white;gap:32px}.primary span{font-size:20px;line-height:1}
+#intro .primary{background:#e2ee97;color:#162818}
+.foot{position:absolute;left:5%;right:5%;bottom:4%;font-size:13px}
+.steps{gap:16px}.steps .circle{border-color:#fff8;width:39px;height:39px;font-size:14px}.steps button:not(.circle){width:60px;height:28px;position:relative}
+.steps button:not(.circle):before,.steps b{content:'';position:absolute;height:2px;inset:13px 0 auto;background:#fff6}.steps b{background:#fff;transform-origin:left}
+#kitchen{height:210svh}.scene{position:sticky;top:0;height:100svh;display:flex;align-items:end;padding:7%}
+.scene:before{background:linear-gradient(0deg,#0d160edb,transparent 60%)}.scene h2{font-size:clamp(54px,7vw,114px);margin-bottom:0}
+.scene button{position:absolute;right:6%;bottom:9%}
+#salads article{display:grid;grid-template-columns:1fr 1fr;min-height:94svh;align-items:center;overflow:hidden;background:var(--tone)}
+article:nth-child(even) figure{order:2}figure{margin:0;height:100%;position:relative;overflow:hidden}figure img{position:absolute;width:100%;height:100%;object-fit:cover}
+.copy{padding:10% 12%}.copy h2{font-size:min(7vw,13vh);line-height:.96;margin:.36em 0}
+.copy i{color:var(--accent)}.copy .actions{justify-content:flex-start;gap:14px}.copy p{color:#323b32}
+.next{margin-top:42px;border-bottom:1px solid;padding-bottom:5px;font-size:14px}
+#extras{padding:65px 6%}#extras h2{font-size:clamp(58px,8vw,130px);margin:.4em 0 .6em}
+h3{font-size:38px;letter-spacing:-.045em;margin-bottom:26px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px;margin-bottom:65px}
+.cards button{text-align:left;display:block;font-size:20px}.cards img{width:100%;height:22vw;object-fit:cover;border-radius:8px;display:block;margin-bottom:14px}
+.cards small{display:block;color:#546050;font:15px/1.45 Arial;margin-top:6px}
+dialog{background:#fffdf5;color:#193c27;border:none;border-radius:22px;padding:26px;width:min(490px,94%);max-height:85svh;overscroll-behavior:contain}
+dialog::backdrop{background:#0b211899;backdrop-filter:blur(7px)}dialog h2{font-size:36px;line-height:1.05;letter-spacing:-1.5px}dialog p{margin:22px 0 12px;font-size:16px}li{padding:5px}
 body:has(dialog[open]){overflow:hidden}
-body:not(.inbowls) footer{display:none}
-.ceramic,.lip{background:linear-gradient(110deg,#fff1,transparent 58%,#16060026),url(fresh12.jpg) 52.3% 58.2% / 121% 147%,var(--glaze);background-blend-mode:normal,multiply,normal}
-.part.bed{background:url(fresh13.jpg) center/100% 100%;aspect-ratio:1.75;filter:url(#whitekey) drop-shadow(0 6px 6px #12150055);clip-path:ellipse(50% 48% at 50% 50%)}
-@media(max-width:850px){nav{gap:15px}.wide{display:none}.cards{grid-template-columns:repeat(2,1fr)}header{height:64px}}
+.tabs{display:flex;gap:7px;position:sticky;top:-26px;padding:12px 0;background:#fffdf5}.tabs button{padding:9px 13px;border:1px solid #1e342634;border-radius:50px;font-size:14px}.chosen{background:#193c27;color:white}
+.item{width:100%;justify-content:flex-start;padding:12px 0;border-top:1px solid #16321c20}.item img,.pic{width:55px;height:55px;object-fit:cover;border-radius:50%;margin-right:8px}
+@media(max-width:940px){nav{display:none}.copy{padding:9%}#intro p{max-width:290px}}
 @media(max-aspect-ratio:1/1){
-#intro{flex-direction:column;justify-content:space-evenly;text-align:center;padding:80px 5% 62px;gap:18px}
-#intro article{order:2}#intro .small{font-size:10px}#intro h1{font-size:min(14vw,8svh);margin:14px 0}
-#intro p{margin:0 auto 17px;font-size:15px;max-width:340px}
-.heroDish{position:relative;left:auto;width:min(68vw,35svh);margin:10px 0}
-.strip{font-size:12px;padding:17px 0}.strip button{gap:5px}
-.cards{gap:22px 13px}.cards img{height:42vw;border-radius:12px}.cards button{font-size:16px}.cards small{font-size:13px}
+#intro{height:max(100svh,685px);align-items:end;padding:0 7% 94px}
+#intro video{left:0;height:62%;width:100%;object-position:46% center}
+#intro:before{background:linear-gradient(#0c1a14ab,transparent 23%,transparent 33%,#101f17 62%)}
+h1{font-size:min(15vw,9.3svh);margin:.25em 0}h1 br{display:none}
+#intro p{max-width:350px;margin-bottom:18px;font-size:16px}.label{letter-spacing:2px;font-size:10px}
+#salads article{display:flex;flex-direction:column;min-height:auto}article:nth-child(even) figure{order:0}
+figure{height:50svh;width:100%}.copy{width:100%;padding:36px 7% 44px}.copy h2{font-size:12vw}.copy br{display:none}.copy p{font-size:16px}.next{margin-top:22px}
+.scene{padding-bottom:115px}.scene button{left:7%;right:auto;bottom:40px}
+.cards{grid-template-columns:repeat(2,1fr);gap:22px 14px}.cards img{height:42vw}.cards button{font-size:16px}.cards small{font-size:13px}
 }
-@media(max-width:480px){nav{gap:12px;font-size:13px}nav svg{width:18px}.tabs button{padding:8px 11px}.tabs{gap:5px}dialog{padding:20px}.tabs{top:-20px}}
-.part.herb{filter:url(#clean) drop-shadow(0 4px 4px #2716044a)}#extras{padding-top:32px}#extras h2{margin-top:0}header button:focus:not(:focus-visible){outline:0}@media(max-width:850px){#extras{padding-top:22px}} </style>
+@media(max-width:650px){header{height:68px}.logo{font-size:22px;gap:5px}.logo svg{width:27px}.actions{gap:12px}.outline{padding:10px 14px;font-size:13px}.steps{gap:8px}.steps button:not(.circle){width:34px}.foot{font-size:12px}.tabs button{padding:8px 10px}.tabs{gap:4px}dialog{padding:17px}.primary{padding:15px 20px}.foot{bottom:24px}#intro .primary{padding:15px 23px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#kitchen{height:100svh}}
+</style>
+<header><button class="logo" onclick="jump(0)"><svg viewBox="0 0 36 36"><path d="M2 19Q18 47 34 19ZM18 19Q18 5 31 3Q31 16 18 19M17 19Q15 7 4 7Q5 17 17 19"/></svg>Healthy Bowls</button>
+<nav><button onclick="go(0)">Salads</button><button onclick="jump('#drinks')">Drinks</button><button onclick="jump('#snacks')">Snacks</button></nav>
+<div class="actions"><button id="saved" aria-label="Saved bowls" onclick="menu(true)"></button><button class="outline" onclick="menu(false)">Full menu <svg viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/></svg></button></div></header>
 <main>
-<header><button class="logo" onclick="jump(0)"><svg viewBox="0 0 44 44" style="stroke-width:3"><path d="M3 22H41Q36 39 22 39T3 22Z" fill="currentColor"/><path d="M21 21Q19 5 5 8Q6 20 21 21M22 20Q22 4 38 3Q38 16 22 20Z"/></svg>Bowlfolk</button>
-<nav><button class="wide" onclick="go(0)">Salads</button><button class="wide" onclick="jump('#drinks')">Drinks</button><button class="wide" onclick="jump('#snacks')">Snacks</button><button onclick="menu(false)"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Full menu</button><button onclick="menu(true)" aria-label="Saved bowls" id="saved"></button></nav></header>
-<svg width="0" height="0" style="position:absolute"><defs>
-<filter id="clean"><feComponentTransfer><feFuncA type="linear" slope="1.12" intercept="-0.09"/></feComponentTransfer></filter><filter id="whitekey" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 -6 5.7 0"/></filter>
-<clipPath id="outer" clipPathUnits="objectBoundingBox"><path d="M.004 .33 C.004 -.103 .996 -.103 .996 .33 C.97 .69 .76 .995 .5 .995 S.03 .69 .004 .33"/></clipPath>
-<clipPath id="rim" clipPathUnits="objectBoundingBox"><path d="M.004 .33 L.018 .33 C.018 .73 .982 .73 .982 .33 L.996 .33 C.97 .69 .76 .995 .5 .995 S.03 .69 .004 .33"/></clipPath></defs></svg>
-<div id="intro"><article><div class="small">The Indian salad kitchen</div><h1>Eat in <br><i>colour.</i></h1><p>From smoky tandoori chicken to tangy paneer tikka, discover ten bowls one ingredient at a time.</p><button class="primary" onclick="go(0)">Explore the bowls <span>↓</span></button></article><div class="heroDish"><div class="seal"><b>10</b>signature bowls</div></div>
-<div class="strip"><button onclick="go(0)">Salads <span>10 ↗</span></button><button onclick="jump('#drinks')">Drinks <span>06 ↗</span></button><button onclick="jump('#snacks')">Snacks <span>06 ↗</span></button></div></div>
-<div id="pages"></div><div id="extras"><h2>Sips &amp; sides</h2><div id="drinks"></div><div id="snacks"></div><button class="primary" onclick="jump(0)">Back to top ↑</button></div>
-<footer><button class="scroll" onclick="advance()"><svg viewBox="0 0 24 32"><rect x="3" y="2" width="18" height="28" rx="9"/><path d="M12 9v5"/></svg>Scroll to assemble</button><div class="track"></div><div class="pager"><button class="circle" aria-label="Previous bowl" onclick="go(current-1)">←</button><span></span><button class="circle" aria-label="Next bowl" onclick="go(current+1)">→</button></div></footer>
-</main><dialog></dialog>
+<div id="intro">
+<video muted playsinline preload="auto" poster="100347.jpg" src="100347.mp4"></video>
+<video muted playsinline preload="auto" poster="100348.jpg" src="100348.mp4" style="opacity:0"></video>
+<div><div class="label">Eat in colour</div><h1>Healthy <br><i>Bowls</i></h1>
+<p>Ten fresh salads with an Indian twist, from smoky chicken to paneer tikka.</p>
+<button class="primary" onclick="go(0)">Explore the bowls <span>↘</span></button></div>
+<div class="foot"><button onclick="jump('#kitchen')">↓ &nbsp; Scroll to the kitchen</button><div class="steps"><span id="counter">01 / 02</span><button aria-label="Oil pour" onclick="playClip(0)"><b></b></button><button aria-label="Finishing touches" onclick="playClip(1)"><b></b></button><button class="circle" id="toggle" aria-label="Pause film">Ⅱ</button></div></div></div>
+<div id="kitchen"><div class="scene"><video muted playsinline preload="auto" poster="4873.jpg" data-src="4873.mp4"></video><div><div class="label">Scroll to mix</div><h2>In the <i>kitchen</i></h2></div><button class="outline" onclick="go(0)">View salads ↓</button></div></div>
+<div id="salads"></div><div id="extras"><h2>Sips &amp; sides</h2><div id="drinks"></div><div id="snacks"></div><button class="primary" onclick="jump(0)">Back to top ↑</button></div></main><dialog></dialog>
 <script>
 const bowls=[
 ['Tandoori','Chicken','ffd0ab','b83b17','Smoky grilled chicken, sweet corn and crunchy purple cabbage with a mint yoghurt dressing.','Tandoori chicken|Sweet corn|Purple cabbage|Tomatoes|Edamame|Mint yoghurt',300,148,148,238],
@@ -116,73 +83,9 @@ const bowls=[
 ['Garlic','Kale','ceefac','326132','Curly kale and grilled chicken with toasted breadcrumbs and a mellow garlic dressing.','Kale|Chicken|Breadcrumbs|Garlic|Olive oil',225,112,148,200],
 ['Berry','Banana','ffc3cc','a02749','Tart berries, banana and toasted granola on chilled yoghurt with a pinch of cardamom.','Berries|Banana|Granola|Yoghurt|Cardamom',320,147,104,128]]
 const $=s=>document.querySelector(s),heart='<svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 3 8-1 12 6 16-1 27 3 21 12Z"/></svg>',modal=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-let width=innerWidth,current=-1,faves=JSON.parse(localStorage.getItem('bowlfolk')||'[]')
-$('#saved').innerHTML=heart
 function pic(n){let [w,x,y,d]=bowls[n].slice(6),h=w*[1,.75,.667,.855,1.498,1,1.368,1.497,1.333,.667][n];return '<span class="pic" style="background-image:url('+n+'.jpg);background-size:'+100*w/d+'% auto;background-position:'+100*(x-d/2)/(w-d)+'% '+100*(y-d/2)/(h-d)+'%"></span>'}
 const num=n=>String(n+1).padStart(2,'0')
-const recipes=[[0,4,5,3,1],[0,9,3,8,2],[0,3,7,6,6],[0,0,3,10,1],[12,0,9,7,11],[0,3,8,9,10],[0,12,4,8,13],[12,4,8,5,12],[0,0,0,1,1],[14,15,14,15,14]]
-const glazes=['#174b42','#963f26','#28566b','#52313c','#34564e','#25447c','#6c3022','#503065','#28372f','#aa4665']
-const positions=[[2,-5,57],[40,-6,57],[6,22,39],[55,21,39],[26,9,48]]
-const pages=bowls.map(([a,b,c,k,t],n)=>{
-let page=document.createElement('section')
-page.style.cssText='--bg:#'+c+';--ink:#'+k+';--tilt:'+(n%2?7:-7)+'deg'
-page.style.setProperty('--glaze','color-mix(in srgb,'+glazes[n]+' 76%, white)')
-let [base,left,front,right,main]=recipes[n]
-let layers=n===9?[[14,7,0,45],[15,45,2,43],[15,13,22,32],[14,52,15,37],[14,32,1,38],[15,36,32,25],[14,62,23,20]]:[
-['bed',2,-12,96,0],[16,8,-9,32,-75],[16,62,-8,31,16],
-[left,14,-3,33,-14],[right,58,1,30,12],[front,11,22,30,8],[base,60,24,28,-6],
-[main,29,3,39,-6],[main,45,19,25,24],
-[n===0||n===8?19:n===1?20:main,29,24,24,-15],
-[22,16,30,17,-50],[n===1?24:21,63,29,18,30],[18,49,9,16,24],[17,38,31,15,-26]]
-let parts=layers.map(([id,x,y,w,r=0],j)=>{
-let bed=id==='bed',herb=id>=16,g=herb?3:4,z=herb?id-16:id
-let pos=bed?'':';background-position:'+z%g*100/(g-1)+'% '+Math.floor(z/g)*100/(g-1)+'%'
-return '<div class="part '+(bed?'bed':herb?'herb':'')+'" data-r="'+r+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%'+pos+'"></div>'
-}).join('')
-page.innerHTML='<article>'+('<div class="small">Bowl '+num(n)+' &nbsp; / &nbsp; '+([0,3,8].includes(n)?'Non-veg':'Vegetarian')+'</div><h1>'+a+' <br><i>'+b+'</i></h1><p>'+t+'</p><div class="actions"><button class="primary" onclick="details()">View ingredients <span>↗</span></button><button class="like circle" aria-label="Save bowl" onclick="save()">'+heart+'</button></div>')+'</article><div class="stage"><div class="vessel"><div class="ceramic"></div>'+parts+'<div class="ceramic lip"></div></div><button class="replay" onclick="replay()"><span class="meter"><span></span></span><span class="caption">Scroll to assemble</span></button></div>'
-let chapter=document.createElement('div')
-chapter.className='chapter';chapter.append(page);$('#pages').append(chapter)
-page.parts=[...page.querySelectorAll('.part')]
-return page
-})
-const clamp=x=>Math.min(1,Math.max(0,x))
-function paint(page,p){
- if(page.progress===p)return
- page.progress=p
- let dir=page===pages[0]||pages.indexOf(page)%2===0?1:-1
- page.querySelector('.vessel').style.transform='rotate('+dir*(-6+4*p)+'deg) scale('+(.94+.06*p)+')'
- page.parts.forEach((el,i)=>{
- let t=clamp((p+.53-i*.99/(page.parts.length-1))/.53);if(i===7)t=Math.max(t,.39+.61*clamp(p/.54))
- let q=1-t*t*(3-2*t),sign=i%2?1:-1
- let dx=q*([-8,-14,13,-24,24,-14,18,0,20,-21,17,-16,11,-11][i]),dy=-q*([30,34,32,36,35,52,33,38,53,55,43,47,37,48][i])
- el.style.opacity=clamp(t*3)
- el.style.transform='translate('+dx+'cqw,'+(dy-4)+'cqw) perspective(800px) rotateX('+q*42+'deg) rotate('+(+el.dataset.r+sign*q*48)+'deg) scale('+(1+.13*q)+')'
- })
- page.querySelector('.meter span').style.transform='scaleX('+p+')'
- page.querySelector('.caption').textContent=p>.995?'↻ Replay assembly':p<.01?'Scroll to assemble':'Finish plating ↓'
-}
-let anim
-function stop(){cancelAnimationFrame(anim)}
-function travel(start,end,ms){
- stop();let then=performance.now()
- function frame(time){let t=clamp((time-then)/ms);scrollTo(0,start+(end-start)*t*t*(3-2*t));if(t<1)anim=requestAnimationFrame(frame)}
- anim=requestAnimationFrame(frame)
-}
-function replay(){let page=pages[current],top=page.parentNode.offsetTop,range=page.parentNode.offsetHeight-page.offsetHeight
- travel(page.progress>.995?top:scrollY,top+range*.93,2700)}
-function advance(){if(reduced)return go(current+1);if(pages[current].progress<.995)replay();else go(current+1)}
-addEventListener('wheel',stop,{passive:true});addEventListener('touchstart',stop,{passive:true})
-function render(n){
-if(n===current)return
-pages[current]?.classList.remove('active')
-current=n;pages[n].classList.add('active');likes()
-$('.pager span').innerHTML=num(n)+' <b> / 10</b>'
-$('.track').innerHTML=Array.from({length:5},(_,i)=>{let j=Math.max(0,Math.min(n-2,5))+i;return '<button class="'+(j===n?'selected':'')+'" aria-label="'+bowls[j].slice(0,2).join(' ')+'" onclick="go('+j+')">'+pic(j)+'</button>'}).join('')
-}
-function likes(){pages[current].querySelector('.like svg').style.fill=faves.includes(current)?'currentColor':'none';pages[current].querySelector('.like').setAttribute('aria-pressed',faves.includes(current));$('#saved svg').style.fill=faves.length?'currentColor':'none'}
-function save(){faves=faves.includes(current)?faves.filter(i=>i!==current):[...faves,current];localStorage.setItem('bowlfolk',JSON.stringify(faves));likes()}
 function show(title,body){modal.innerHTML='<div class="row"><h2>'+title+'</h2><button class="circle" aria-label="Close" onclick="modal.close()">✕</button></div>'+body;modal.showModal()}
-$('.heroDish').insertAdjacentHTML('afterbegin',pic(2))
 const extras=[
 ['Kiwi Green Cooler','Kiwi, spinach, apple and lime'],
 ['Berry Smoothie','Mixed berries, banana and yoghurt'],
@@ -196,7 +99,6 @@ const extras=[
 ['Herb Falafel','Chickpeas, coriander and cumin'],
 ['Garden Sandwich','Wholegrain bread, cucumber and greens'],
 ['Oat Cookies','Rolled oats, raisins and cinnamon']]
-function jump(id){stop();modal.close();scrollTo({top:id?$(id).offsetTop-$('header').offsetHeight-(id==='#extras'?0:20):0,behavior:reduced?'instant':'smooth'})}
 function side(i){let [name,desc]=extras[i];show(name,`<img alt="" style="width:100%;max-height:40vh;object-fit:cover;border-radius:16px" src="fresh${i}.jpg"><p style="margin-top:16px">${desc}</p><button class="primary" onclick="jump('${i<6?'#drinks':'#snacks'}')">See the collection ↓</button>`);modal.scrollTop=0}
 ;['drinks','snacks'].forEach((id,j)=>{
  $('#'+id).innerHTML='<h3>'+(j?'Snacks':'Drinks')+'</h3><div class="cards">'+extras.map(([name,desc],i)=>Math.floor(i/6)!==j?'':'<button onclick="side('+i+')"><img loading="lazy" src="fresh'+i+'.jpg" alt="">'+name+'<small>'+desc+'</small></button>').join('')+'</div>'
@@ -207,30 +109,33 @@ let list=tab>1?'':bowls.map(([a,b],i)=>saved&&!faves.includes(i)?'':'<button cla
 if(!saved)list+=extras.map(([name],i)=>tab&&tab!==(i<6?2:3)?'':'<button class="item" onclick="side('+i+')"><img src="fresh'+i+'.jpg" alt="">'+name+'</button>').join('')
 show(saved?'Saved bowls':'Full menu',tabs+(list||'<p>Tap the heart beside a bowl to save it here.</p>'));modal.scrollTop=0
 }
-function details(){let [a,b,,,t,list]=bowls[current];show(a+' '+b,'<p>'+t+'</p><ul><li>'+list.split('|').join('</li><li>')+'</li></ul><small>Animated ingredients are illustrative. Gallery photos from Unsplash.</small>')}
-function go(n){if(n<0)return jump(0);if(n>=10)return jump("#extras");modal.close();stop();let page=pages[(n+10)%10];let target=page.parentNode.offsetTop
- if(reduced)scrollTo(0,target)
- else travel(scrollY,target,Math.abs(n-current)>1?620:850)}
-let raf=0,last=0
-function sync(){if(!raf)raf=requestAnimationFrame(update)}
-function update(time){
- raf=0
- let blend=reduced?1:1-Math.exp(-Math.min(40,time-last)/73)
- last=time
- let h=pages[0].offsetHeight,d=pages[0].parentNode.offsetHeight
- let n=Math.max(0,Math.min(9,Math.floor((scrollY-$("#pages").offsetTop+h/2)/d)))
- document.body.classList.toggle("inbowls",scrollY>=$("#pages").offsetTop-h*.35&&scrollY<$("#extras").offsetTop-h*.75)
- render(n); for(let j=Math.max(0,n-1);j<=Math.min(9,n+1);j++){
- let page=pages[j],y=scrollY-page.parentNode.offsetTop
- if(y>=-h&&y<=d){
- let goal=reduced?1:clamp(y/((d-h)*.92))
- let delta=goal-(page.progress??goal)
- if(Math.abs(delta)<.001)paint(page,goal)
- else {paint(page,page.progress+delta*blend);sync()}
- }
- }
+function details(){let [a,b,,,t,list]=bowls[current];show(a+' '+b,'<p>'+t+'</p><ul><li>'+list.split('|').join('</li><li>')+'</li></ul><small>Serving suggestions photographed by Unsplash contributors. Toppings may vary.</small>')}
+
+let current=0,faves=JSON.parse(localStorage.getItem('bowlfolk')||'[]')
+function jump(id){modal.close();scrollTo({top:id?$(id).offsetTop-(id==='#kitchen'?0:65):0,behavior:reduced?'instant':'smooth'})}
+function go(i){jump(i===10?'#extras':'#bowl'+i)}
+$('#salads').innerHTML=bowls.map(([a,b,c,k,t],i)=>`<article id="bowl${i}" style="--tone:color-mix(in srgb,#${c} 35%,#fffdf4);--accent:#${k}"><figure><img src="${i}.jpg" alt="${a} ${b} serving suggestion"></figure><div class="copy"><div class="label">Salad ${num(i)} / 10 &nbsp; • &nbsp; ${[0,3,8].includes(i)?'Non-veg':'Vegetarian'}</div><h2>${a} <br><i>${b}</i></h2><p>${t}</p><div class="actions"><button class="primary" onclick="current=${i};details()">View ingredients ↗</button><button class="circle like" aria-label="Save ${a} ${b}" onclick="save(${i})">${heart}</button></div><button class="next" onclick="go(${i+1})">${i===9?'Drinks & snacks':'Next salad'} ↓</button></div></article>`).join('')
+function save(i){faves=faves.includes(i)?faves.filter(k=>k!==i):[...faves,i];localStorage.setItem('bowlfolk',JSON.stringify(faves));likes()}
+function likes(){$('#saved').innerHTML=heart;$('#saved svg').style.fill=faves.length?'currentColor':'none';document.querySelectorAll('.like').forEach((el,i)=>{el.setAttribute('aria-pressed',faves.includes(i));el.firstChild.style.fill=faves.includes(i)?'currentColor':'none'})}
+likes()
+const clips=[...document.querySelectorAll('#intro video')],mix=$('.scene video'),bars=document.querySelectorAll('.steps b')
+let playing=!reduced,index=0,visible=true
+function playback(){
+ clips.forEach((v,i)=>{if(playing&&visible&&i===index)v.play().catch(e=>{if(e.name==='NotAllowedError'){playing=false;playback()}});else v.pause()})
+ $('#toggle').textContent=playing?'Ⅱ':'▶';$('#toggle').ariaLabel=playing?'Pause film':'Play film'
 }
-onscroll=onresize=sync;sync()
-onkeydown=e=>{if(modal.open||!document.body.classList.contains('inbowls'))return;let d=['ArrowRight','ArrowDown','PageDown'].includes(e.key)?1:['ArrowLeft','ArrowUp','PageUp'].includes(e.key)?-1:0;if(d){e.preventDefault();go(current+d)}}
-bowls.forEach((_,i)=>new Image().src=i+'.jpg')
+function playClip(i){index=i;clips[i].currentTime=0;clips.forEach((v,j)=>v.style.opacity=+(j===i));$('#counter').textContent=num(i)+' / 02';playing=true;playback()}
+clips.forEach((v,i)=>{v.onended=()=>playClip(1-i);v.ontimeupdate=()=>bars[i].style.transform='scaleX('+(v.currentTime/v.duration||0)+')';bars[i].style.transform='scaleX(0)'})
+$('#toggle').onclick=()=>{playing=!playing;playback()}
+let target=0
+function seek(){if(mix.readyState>=1&&!mix.seeking&&Math.abs(mix.currentTime-target)>.025)mix.currentTime=target}
+mix.onseeked=seek
+function update(){
+ $('header').classList.toggle('down',scrollY>$('#intro').offsetHeight-75)
+ let on=scrollY<$('#intro').offsetHeight;if(on!==visible){visible=on;playback()}
+ if(reduced||!mix.duration)return
+ let p=-$('#kitchen').getBoundingClientRect().top/Math.max(1,$('#kitchen').offsetHeight-$('.scene').offsetHeight)
+ target=Math.min(1,Math.max(0,p))*(mix.duration-.05);seek()
+}
+if(!reduced){fetch(mix.dataset.src).then(r=>r.blob()).then(blob=>{mix.src=URL.createObjectURL(blob)}).catch(()=>mix.src=mix.dataset.src)}mix.onloadeddata=update;mix.onloadedmetadata=update;onscroll=onresize=update;update();playback()
 </script></html>
