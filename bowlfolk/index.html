@@ -60,7 +60,7 @@ header{background:none;color:var(--ink);height:80px}header.down{background:#fff8
 .plate:before{content:'';position:absolute;bottom:-1%;left:12%;width:79%;height:22%;background:radial-gradient(ellipse,#512306aa,transparent 69%);filter:blur(10px)}
 .plate img{width:100%;display:block;position:relative;filter:drop-shadow(5px 16px 13px #49230440)}
 .toss{position:absolute;width:min(10vw,16vh);aspect-ratio:1;pointer-events:none;will-change:transform}
-.toss:after{content:'';position:absolute;inset:0;background:url(garnish.png) 0 0/300% 300%;filter:url(#edge) drop-shadow(6px 13px 8px #50230038)}
+.toss:after{content:'';position:absolute;inset:0;background:url(garnish.webp) 0 0/300% 300%;filter:url(#edge) drop-shadow(6px 13px 8px #50230038)}
 .leaf{left:11%;top:42%;width:min(11vw,19vh)}.leaf:after{rotate:-69deg}
 .tomato{right:13%;top:40%}.tomato:after{background-position:100% 50%;rotate:65deg}
 .lime{left:20%;bottom:16%}.lime:after{background-position:50% 100%;rotate:66deg}
@@ -91,25 +91,20 @@ figure.zoomed img{scale:1.75}figure.zoomed{cursor:zoom-out}
 @media(max-height:680px) and (orientation:portrait){.signature{bottom:14%}.plate{top:60%}#intro h1{font-size:14svh}}
 @media(prefers-reduced-motion:reduce){#story{height:auto}#intro{position:relative}}
 
-.pin{position:absolute;display:none;width:36px;height:36px;font:22px Arial;background:#fff9eb;color:#172e20;border-radius:50%;box-shadow:0 0 0 6px #fff6,0 5px 16px #2113}
-.ready .pin{display:flex}
-.pin span{position:absolute;font:13px DM;bottom:130%;border-radius:24px;padding:8px 14px;white-space:nowrap;background:#172e20;color:#fff9eb;display:none}
-.pin:hover,.pin:focus-visible{opacity:1}.pin:hover span,.pin:focus-visible span,.pin.open span{display:block}
-@media(max-aspect-ratio:11/10){#intro h1 br{display:block}.plate{top:59%}.pin{width:26px;height:26px;font-size:17px}.pin span{font-size:11px}}
+@media(max-aspect-ratio:11/10){#intro h1 br{display:block}}
 @media(max-height:700px) and (min-aspect-ratio:11/10){#intro h1{top:16%;font-size:min(14vw,23vh)}.plate{width:min(44vw,72vh)}}
-@media(min-aspect-ratio:1101/1000){#intro h1 br{display:none}}#intro.ready .plate:after{content:"Tap + to explore";position:absolute;top:-9%;width:100%;left:0;text-align:center;font-size:12px;letter-spacing:1px} @media(min-aspect-ratio:11/10){#intro.ready .plate:after{display:none}} #story{height:250svh}
+@media(min-aspect-ratio:1101/1000){#intro h1 br{display:none}}
 .plate,.dish{width:min(49vw,76svh);aspect-ratio:1.5;position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);container-type:inline-size}
 .plate:before,.dish:before{content:'';position:absolute;width:82%;height:19%;top:83%;left:10%;background:radial-gradient(ellipse,#492107a8 0%,#4a1f0666 25%,transparent 68%);filter:blur(8px)}
 .pottery{position:absolute;inset:0;transform:rotate(-5deg);filter:drop-shadow(7px 13px 10px #451f0924)}
-.china{position:absolute;inset:0;background:url(stone.png) center/100% 100%}
+.china{position:absolute;inset:0;background:url(stone.webp) center/100% 100%}
 .front{clip-path:url(#rim6)}
-.food{position:absolute;aspect-ratio:1;background:url(food.png) 0 0/400% 400%;filter:drop-shadow(0 5px 4px #3811005c);opacity:0}
-.food.g{background-image:url(garnish.png);background-size:300%;filter:url(#edge) drop-shadow(0 4px 3px #2414004a)}
-.food.base{aspect-ratio:2;background:url(greens.png) center/contain no-repeat}
+.food{position:absolute;aspect-ratio:1;background:0 0/200% 200%;filter:drop-shadow(0 5px 4px #3811005c);opacity:0}
+.food.g{background-image:url(garnish.webp);background-size:300%;filter:url(#edge) drop-shadow(0 4px 3px #2414004a)}
+.food.base{aspect-ratio:2;background:url(greens.webp) center/contain no-repeat}
 #intro .note{opacity:1;font-size:21px;right:7%;top:53%}
 #intro .note em{max-width:145px;display:block}
 #intro .plate{top:calc(59% - var(--p)*6%)}
-#intro.ready .plate:after{display:none}
 #salads .course{height:226svh;background:var(--tone)}
 #salads .course article{display:flex;flex-direction:column;justify-content:space-between;align-items:center;height:100svh;min-height:0;position:sticky;top:0;padding:12svh 4vw 5svh;background:radial-gradient(ellipse at 50% 40%,#fff9eec7,transparent 70%)}
 .course h2{font:normal min(9vw,13svh)/1.08 Anton;letter-spacing:-.03em;text-transform:uppercase;margin:0;text-align:center;color:var(--accent)}
@@ -143,17 +138,40 @@ figure.zoomed img{scale:1.75}figure.zoomed{cursor:zoom-out}
 #intro .firstActions .primary{color:white;background:#193c27}
 .pottery .china{filter:hue-rotate(var(--hue))}
 @media(max-width:650px){.firstActions{font-size:12px;gap:9px}.firstActions .primary{padding:14px}.firstActions .circle{width:39px;height:39px}}
-#intro.ready:after{content:"Tandoori Chicken";position:absolute;top:12%;left:0;width:100%;text-align:center;font:normal min(8vw,11svh)/1.1 Anton;color:var(--red);text-transform:uppercase;letter-spacing:-.03em;z-index:-1}@media(max-aspect-ratio:11/10){#intro.ready:after{top:17%;font-size:11vw}} </style>
+#intro.ready:after{content:"Tandoori Chicken";position:absolute;top:12%;left:0;width:100%;text-align:center;font:normal min(8vw,11svh)/1.1 Anton;color:var(--red);text-transform:uppercase;letter-spacing:-.03em;z-index:-1}@media(max-aspect-ratio:11/10){#intro.ready:after{top:17%;font-size:11vw}} .sheet0{background-image:url(ingredients0.webp)}.sheet1{background-image:url(ingredients1.webp)}.sheet2{background-image:url(ingredients2.webp)}.sheet3{background-image:url(ingredients3.webp)}
+#intro .note em,.stageLabel span{font-family:Georgia,serif}
+.course article{contain:paint}
+@media(max-width:600px){
+ header{padding:0 4%}.course .actions,.firstActions{gap:9px}
+ .cards button{align-self:start}.cards img{object-position:center}
+ #intro .plate,.course .dish{width:min(96vw,62svh)}
+ .course .dish{top:50%}
+ .course h2{font-size:min(11.5vw,9svh)}
+ .stageLabel,.which{top:74%}
+ #intro .note{top:76%}
+ .firstActions{bottom:4%}
+}
+@media(max-width:360px){.firstActions,.course .actions{gap:6px}.firstActions .primary,.course .primary{font-size:12px;padding:12px}.logo{font-size:16px}.tabs button{padding:7px}.firstActions .circle{width:36px;height:36px}}
+@media(max-height:520px) and (orientation:landscape){
+ #intro{min-height:100svh}header,header.down{height:48px}
+ #intro h1{top:15%;font-size:18svh}
+ #intro .plate,.course .dish{width:64svh}
+ #intro .note,.signature,.hint{display:none}
+ .course h2{font-size:10svh}.firstActions,.course .actions{scale:.85}
+ .course .next{position:static}#salads .course article{padding:15svh 4vw 1svh}
+ #intro .explore,.firstActions{bottom:1%}
+}
+</style>
 <header><button class="logo" onclick="jump(0)"><svg viewBox="0 0 36 36"><path d="M2 19Q18 47 34 19ZM18 19Q18 5 31 3Q31 16 18 19M17 19Q15 7 4 7Q5 17 17 19"/></svg>Healthy Bowls</button>
 <nav><button onclick="go(0)">Salads</button><button onclick="jump('#drinks')">Drinks</button><button onclick="jump('#snacks')">Snacks</button></nav>
 <div class="actions"><button id="saved" aria-label="Saved bowls" onclick="menu(true)"></button><button class="outline" onclick="menu(false)">Full menu <svg viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/></svg></button></div></header>
 <main>
 <svg style="position:absolute;width:0;height:0"><defs><clipPath id="rim6" clipPathUnits="objectBoundingBox"><path d="M0 .36 L.025 .36 C.025 .665 .975 .676 .975 .36 H1 V1 H0Z"/></clipPath><filter id="edge"><feComponentTransfer><feFuncA type="linear" slope="1.15" intercept="-.12"/></feComponentTransfer></filter></defs></svg><div id="story"><div id="intro">
 <h1>Healthy <br>Bowls</h1>
-<div class="plate"><button class="pin" style="left:36%;top:38%" aria-label="Explore the chicken">+<span>Tandoori chicken</span></button><button class="pin" style="left:74%;top:32%" aria-label="Explore the lime">+<span>Fresh lime</span></button><button class="pin" style="left:48%;top:22%" aria-label="Explore the coriander">+<span>Coriander</span></button></div>
+<div class="plate" role="img" aria-label="Tandoori chicken salad assembly"></div>
 <div class="note"><svg viewBox="0 0 120 60"><path d="M5 10Q58 67 114 28M95 24l21 3-9 17"/></svg><em>Fresh off<br>the tandoor</em></div>
 <div class="signature"><div>01 &nbsp; / &nbsp; 10</div>Tandoori Chicken</div>
-<div class="firstActions"><button class="primary" onclick="current=0;details()">View ingredients ↗</button><button class="circle like" aria-label="Save Tandoori Chicken" onclick="save(0)"></button><button onclick="go(1)">Next salad ↓</button></div><button class="primary explore" onclick="go(0)">Explore the bowls <span>↓</span></button>
+<div class="firstActions"><button class="primary" onclick="current=0;details()">View ingredients ↗</button><button class="circle like" aria-label="Save Tandoori Chicken" onclick="save(0)"></button><button onclick="go(1)">Next salad ↓</button></div><button class="primary explore" onclick="go(0)">Build the bowl <span>↓</span></button>
 <button class="hint" onclick="jump('#extras')">Drinks &amp; snacks ↘</button>
 </div></div>
 <div id="salads"></div><div id="extras"><h2>Sips &amp; sides</h2><div id="drinks"></div><div id="snacks"></div><button class="primary" onclick="jump(0)">Back to top ↑</button></div></main><dialog></dialog>
@@ -209,7 +227,6 @@ $('.firstActions .like').innerHTML=heart
 likes()
 
 const intro=$('#intro'), dishes=[...document.querySelectorAll('article')], clamp=x=>Math.min(1,Math.max(0,x))
-for(const pin of document.querySelectorAll('.pin'))pin.onclick=()=>{for(const other of document.querySelectorAll('.pin'))if(other!==pin)other.classList.remove('open');pin.classList.toggle('open')}
 const orders=[[4,5,3,1],[9,8,3,2],[4,7,3,6],[8,3,10,1],[9,7,8,11],[8,9,3,10],[4,12,8,13],[4,5,8,12],[0,8,3,1],[14,15,14,15]]
 const names=['Lettuce','Grilled chicken','Paneer tikka','Cherry tomatoes','Purple cabbage','Sweet corn','Avocado','Chickpeas','Cucumber','Red onion','Feta','Falafel','Quinoa','Tofu','Berries','Banana','Romaine','Coriander','Microgreens','Grilled chicken','Paneer','Tomato','Rocket','Lime','Onion']
 const chapters=[$('#story'),...document.querySelectorAll('.course')]
@@ -217,15 +234,15 @@ const stages=chapters.map((chapter,j)=>{
  const n=j,mount=chapter.querySelector('.plate,.dish'),[a,b,c,m]=orders[n]
  const protein=m===1?19:m===2?20:m
  const layers=n===9?[[14,9,6,36,0,0],[15,45,9,40,20,.1],[14,55,4,36,10,.21],[15,18,16,34,-23,.37],[14,30,3,37,8,.49],[15,55,19,25,30,.61],[14,36,24,23,-25,.71]]:[
- [-1,3,1,94,0,0],[16,8,-4,30,-72,.065],[16,63,-7,31,9,.095],
+ [-1,3,1,94,0,0],[0,8,-6,32,-71,.065],[0,63,-7,30,18,.095],
  [a,14,3,28,-15,.16],[c,60,8,28,8,.24],[b,13,22,26,10,.31],
- [m,28,-2,40,-7,.39],[protein,25,16,29,25,.48],[protein,42,12,28,42,.53],
- [m,45,24,22,19,.57],[c===3?21:18,19,24,18,-7,.61],
+ [m,28,-2,42,-7,.39],[protein,25,18,26,25,.48],[protein,42,12,28,42,.53],
+ [m===1?17:m,45,24,20,19,.57],[c===3?21:18,19,24,18,-7,.61],
  [23,65,21,21,12,.66],[17,40,14,17,12,.72],[18,57,1,13,-21,.755]]
  const pot=document.createElement('div');pot.className='pottery';pot.style.setProperty('--hue',[0,-18,39,9,-45,145,2,245,65,-32][n]+'deg')
  pot.innerHTML='<div class="china"></div>'+layers.map(([id,x,y,w])=>{
- const g=id>=16?3:4,z=id>=16?id-16:id
- return '<div class="food '+(id===-1?'base':g===3?'g':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;background-position:'+z%g*100/(g-1)+'% '+Math.floor(z/g)*100/(g-1)+'%"></div>'
+ const g=id>=16?3:2,z=id>=16?id-16:id%4
+ return '<div class="food '+(id===-1?'base':g===3?'g':'sheet'+Math.floor(id/4))+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;background-position:'+z%g*100/(g-1)+'% '+Math.floor(z/g)*100/(g-1)+'%"></div>'
  }).join('')+'<div class="china front"></div>'
  mount.prepend(pot)
  let bar=document.createElement('div');bar.className='readout';chapter.firstElementChild.append(bar)
@@ -248,7 +265,7 @@ function draw(now=0){
  if(j===0){
  intro.style.setProperty('--p',reduced?0:Math.min(1,p*2))
  intro.classList.toggle('ready',p>.98)
- $('.explore').innerHTML=p>.98?'Explore the bowls <span>↓</span>':'Build the bowl <span>↓</span>'
+ 
  }
  s.bar.style.transform='scaleX('+p+')'
  let label='Scroll to assemble'
